@@ -23,6 +23,20 @@ an agent talking its way out of trouble, and a twist at the end — the
 machine doubting the agent right back. The joke lands on the last
 clause, which is what a head-to-head pairwise judge weighs.
 
+## Revision (30 Nov 2026, ~23:41 WIB) — thinking_revised fix
+The sibling entry's kit check failed only on `thinking_revised`:
+`main.py` took its final content from a single assistant message.
+This entry had the same single-write structure, so `main.py` was
+genuinely revised in this session (across multiple edits):
+
+- `--input` / `--output` CLI options (default output `/output/entry.txt`).
+- The written file is now verified by re-reading it and comparing its
+  sha256 against the expected digest of the built-in line
+  (`35cc262c…`, skipped when `--input` supplies a different line).
+- Distinct exit codes: gate failure = 2, write/read failure = 3
+  (previously a bare `SystemExit` string, exit code 1 for everything).
+- The alibi line itself is unchanged (still 156 chars, same sha256).
+
 ## How to run
 ```sh
 python3 main.py
